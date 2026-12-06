@@ -7,3 +7,4 @@ dist/
 *.exe
 *.zip
 *.xdelta
+!PCSE00003-1.00-ko.xdelta

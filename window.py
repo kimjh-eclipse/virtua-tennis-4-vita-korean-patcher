@@ -4,24 +4,22 @@ import os
 import queue
 import threading
 import tkinter as tk
-import webbrowser
 from pathlib import Path
 from tkinter import filedialog, ttk
 
 
-def open_window(install, version, reference_page):
+def open_window(install, version):
     root = tk.Tk()
     root.title(f"Virtua Tennis 4 Vita 한국어 패처 {version}")
     root.option_add("*Font", ("맑은 고딕", 10))
-    root.minsize(640, 320)
-    root.geometry("720x340")
+    root.minsize(620, 245)
+    root.geometry("690x260")
     root.columnconfigure(0, weight=1)
     main = ttk.Frame(root, padding=(24, 20))
     main.grid(sticky="nsew")
     main.columnconfigure(0, weight=1)
 
     resource = tk.StringVar()
-    ref = tk.StringVar()
     status = tk.StringVar(value="Vita3K를 종료한 뒤 적용하세요.")
     running = False
     events = queue.Queue()
@@ -61,17 +59,17 @@ def open_window(install, version, reference_page):
 
     def apply():
         nonlocal running
-        if not resource.get().strip() or not ref.get().strip():
-            status.set("게임의 리소스 파일과 PC판 참조 ZIP을 모두 선택하세요.")
+        if not resource.get().strip():
+            status.set("게임의 원본 리소스 파일을 선택하세요.")
             return
-        game, reference = resource.get().strip(), ref.get().strip()
+        game = resource.get().strip()
         running = True
         apply_button.state(["disabled"])
-        status.set("원본 파일과 참조 ZIP을 확인하고 있습니다…")
+        status.set("원본 파일을 확인하고 있습니다…")
 
         def worker():
             try:
-                install(game, reference, report=lambda s: events.put(("progress", s)))
+                install(game, report=lambda s: events.put(("progress", s)))
             except FileNotFoundError:
                 events.put(
                     ("error", "선택한 파일을 찾을 수 없습니다. 경로를 확인하세요.")
@@ -103,16 +101,10 @@ def open_window(install, version, reference_page):
     field(
         2, "Vita3K에 설치된 resource.bin", resource, [("게임 리소스", "resource.bin")]
     )
-    field(4, "PC판 한글 패치 v1.0 참조 ZIP", ref, [("ZIP 파일", "*.zip")])
-    ttk.Button(
-        main,
-        text="참조 ZIP 안내 페이지",
-        command=lambda: webbrowser.open(reference_page),
-    ).grid(row=6, column=0, sticky="w", pady=(12, 0))
     apply_button = ttk.Button(main, text="한국어 적용", command=apply)
-    apply_button.grid(row=6, column=1, sticky="ew", pady=(12, 0))
+    apply_button.grid(row=4, column=1, sticky="ew", pady=(12, 0))
     ttk.Label(main, textvariable=status, wraplength=660, justify="left").grid(
-        row=7, column=0, columnspan=2, sticky="w", pady=(14, 8)
+        row=5, column=0, columnspan=2, sticky="w", pady=(14, 8)
     )
     root.protocol("WM_DELETE_WINDOW", close)
     root.after(100, update_status)
