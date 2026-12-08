@@ -1,10 +1,10 @@
 # Virtua Tennis 4 Vita 한국어 패처
 
-**PS Vita 미국판 PCSE00003 1.00**을 위한 한국어 미리보기 패치입니다. 메인 메뉴, 월드 투어, 대회와 시즌 지도, 일부 미니게임과 안내 문구에 한국어가 적용됩니다. 일부 문구와 이미지에는 영어가 남아 있습니다.
+**PS Vita 미국판 PCSE00003 1.00**을 위한 한국어 미리보기 패치입니다. v0.2.1에서는 월드 투어 이동권과 회복권, 코치 안내, 부상·휴식 결과, 시즌 결과를 손봤습니다. 로딩 팁, 플레이 스타일 안내, 네트워크 문구와 카드 이미지도 보완했습니다. 지도 배경의 지명과 일부 그래픽에는 영어가 남아 있습니다.
 
 ## Windows 단독 패처
 
-1. [GitHub 릴리스](https://github.com/kimjh-eclipse/virtua-tennis-4-vita-korean-patcher/releases/tag/v0.2.0)에서 `VT4-Vita-Korean-Patcher-v0.2.0-Windows-x64.exe`를 받습니다.
+1. [GitHub 릴리스](https://github.com/kimjh-eclipse/virtua-tennis-4-vita-korean-patcher/releases/tag/v0.2.1)에서 `VT4-Vita-Korean-Patcher-v0.2.1-Windows-x64.exe`를 받습니다.
 2. 게임을 저장하고 Vita3K를 종료합니다.
 3. 패처에서 설치된 `ux0/app/PCSE00003/resource/resource.bin`을 선택하고 **한국어 적용**을 누릅니다. 패처에 델타가 들어 있어 원본 파일만으로 오프라인 적용이 가능합니다.
 4. 적용 완료 메시지가 뜨면 Vita3K에서 게임을 실행합니다. Vita3K 시스템 언어는 영어로 설정합니다.
@@ -31,7 +31,7 @@ Windows 및 Python 3.11 이상에서 실행합니다.
 
 ```powershell
 python -m pip install -r requirements-build.txt
-python -m PyInstaller --clean --onefile --windowed --name VT4-Vita-Korean-Patcher-v0.2.0-Windows-x64 --add-data "PCSE00003-1.00-ko.xdelta:." --add-data "OFL-NotoSansKR.txt:." --add-data "LICENSE:." patcher.py
+python -m PyInstaller --clean --onefile --windowed --name VT4-Vita-Korean-Patcher-v0.2.1-Windows-x64 --add-data "PCSE00003-1.00-ko.xdelta:." --add-data "OFL-NotoSansKR.txt:." --add-data "LICENSE:." patcher.py
 ```
 
 명령줄에서 별도 리소스를 생성하려면 다음처럼 사용합니다.
